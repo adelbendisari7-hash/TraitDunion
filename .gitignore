@@ -5,3 +5,6 @@ dist/
 *.log
 *.blend1
 __pycache__/
+
+.vercel
+.env*
