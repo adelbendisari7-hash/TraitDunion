@@ -1,0 +1,25 @@
+{
+  "name": "residence-trait-dunion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "^0.5.4",
+    "n8ao": "^2.1.0",
+    "oidn-webgpu": "^0.6.2",
+    "postprocessing": "^6.39.6",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "three-gpu-pathtracer": "^0.0.30",
+    "three-mesh-bvh": "^0.10.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}

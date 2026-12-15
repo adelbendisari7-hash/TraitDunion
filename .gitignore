@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.log
+*.blend1
+__pycache__/

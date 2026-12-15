@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Images du parcours</title>
+<style>html,body{margin:0;height:100%;background:#111}#v{position:fixed;inset:0}.viewer-canvas{width:100%;height:100%}</style></head>
+<body><div id="v"></div>
+<script type="module">
+// Outil interne : produit les images du parcours (vue en coupe de l'étage + une photo par pièce)
+// à partir des appartements 3D. Piloté par tools/render-tour.mjs.
+import * as THREE from 'three';
+import { InteriorViewer } from '../src/three/interior.js';
+import { createMaterials, buildBuilding } from '../src/three/building.js';
+import { LEVELS } from '../src/three/apartment-data.js';
+
+const q = new URLSearchParams(location.search);
+const apt = q.get('apt') || 'F6';
+const v = new InteriorViewer(document.getElementById('v'), { apt });
+await v.init();
+v.running = true; // la boucle d'animation est remplacée par des rendus à la demande
+v.visible = false;
+
+const grab = () => { v.composer.render(); return v.renderer.domElement.toDataURL('image/png'); };
+const settle = async (n = 30) => { for (let i = 0; i < n; i++) { v.composer.render(); await new Promise((r) => requestAnimationFrame(r)); } };
+
+window.tour = {
+  rooms: v.plan.rooms.filter((r) => r.type !== 'circ').map((r) => ({ id: r.id, name: r.name, type: r.type, m2: +(r.w * r.d).toFixed(1) })),
+  async decor(name) { v.setDecor(name); await settle(10); },
+  /** Vue en coupe : appartement sans plafond, vu en plongée. Renvoie l'image et la position des pièces (en % de l'image). */
+  async cutaway({ az = -32, el = 58, dist = 27, fov = 30, ctx = true, amb = 'jour', bg = null } = {}) {
+    if (v.ambiance !== amb) await v.setAmbiance(amb, { instant: true });
+    if (this.bld) this.bld.root.visible = false;
+    if (bg) { v.scene.background = new THREE.Color(bg); ctx = false; }
+    // objets hors de l'appartement (jardinières de façade…) masqués dans la vue en coupe
+    const dd = v.plan.depth ?? 16.8, wp = new THREE.Vector3();
+    v.furniture.traverse((o) => {
+      if (!o.isMesh) return;
+      o.getWorldPosition(wp);
+      if (o.userData.cutHidden || Math.abs(wp.x) > 7.6 || wp.z > 0.4 || wp.z < -dd - 0.4) { o.userData.cutHidden = true; o.visible = !bg; }
+    });
+    v.setMode('plan', { instant: true });
+    v.labelsEl = null;
+    v.ctx.visible = ctx;
+    const d = v.plan.depth ?? 16.8;
+    const target = new THREE.Vector3(0, 0, -d / 2);
+    const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+    v.camera.fov = fov;
+    v.camera.position.set(target.x + Math.sin(a) * Math.cos(e) * dist, Math.sin(e) * dist, target.z + Math.cos(a) * Math.cos(e) * dist);
+    v.camera.lookAt(target);
+    v.orbit.target.copy(target);
+    v.camera.updateProjectionMatrix();
+    v.orbit.enabled = false;
+    await settle(40);
+    const pins = {};
+    const p = new THREE.Vector3();
+    for (const r of v.plan.rooms) {
+      if (r.type === 'circ') continue;
+      p.set(r.cx, 0.4, r.cz).project(v.camera);
+      pins[r.id] = [+((p.x + 1) * 50).toFixed(2), +((1 - p.y) * 50).toFixed(2)];
+    }
+    return { png: grab(), pins };
+  },
+
+  /** Survol filmé : immeuble entier → étages du dessus qui s'élèvent et s'effacent → vue en coupe. */
+  async flightSetup({ level, from, to }) {
+    await v.setAmbiance('jour', { instant: true });
+    v.setMode('plan', { instant: true });
+    v.labelsEl = null;
+    v.orbit.enabled = false;
+    v.ctx.visible = true;
+    if (this.bld) this.bld.root.visible = true;
+    v.ceiling.visible = false;
+    v.furniture.traverse((o) => { if (o.userData.cutHidden) o.visible = true; });
+    if (!this.bld) {
+      const { root, levels } = buildBuilding(createMaterials());
+      root.position.y = -v.floorY;
+      v.scene.add(root);
+      this.bld = { root, levels };
+    }
+    const idx = LEVELS.findIndex((l) => l.id === level);
+    this.upper = [];
+    LEVELS.forEach((L, i) => {
+      const g = this.bld.levels[L.id];
+      g.visible = L.id !== level;
+      g.position.y = 0;
+      if (i > idx) {
+        g.traverse((o) => {
+          if (!o.isMesh) return;
+          if (!o.userData.fadeMat) { o.userData.fadeMat = (Array.isArray(o.material) ? o.material : [o.material]).map((m) => m.clone()); o.material = Array.isArray(o.material) ? o.userData.fadeMat : o.userData.fadeMat[0]; }
+          o.userData.fadeMat.forEach((m) => { m.transparent = true; m.opacity = 1; m.depthWrite = true; });
+        });
+        this.upper.push(g);
+      }
+    });
+    this.path = { from, to, d: v.plan.depth ?? 16.8 };
+    await new Promise((r) => setTimeout(r, 2500)); // textures de façade
+    await settle(20);
+  },
+  flightFrame(t) {
+    const { from, to, d } = this.path;
+    const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const L = (a, b) => a + (b - a) * e;
+    const az = THREE.MathUtils.degToRad(L(from.az, to.az)), el = THREE.MathUtils.degToRad(L(from.el, to.el)), dist = L(from.dist, to.dist);
+    const target = new THREE.Vector3(0, L(from.ty ?? 0, 0), -d / 2);
+    v.camera.fov = L(from.fov, to.fov);
+    v.camera.position.set(target.x + Math.sin(az) * Math.cos(el) * dist, target.y + Math.sin(el) * dist, target.z + Math.cos(az) * Math.cos(el) * dist);
+    v.camera.lookAt(target);
+    v.camera.updateProjectionMatrix();
+    const k = THREE.MathUtils.smoothstep(t, 0.12, 0.62);
+    for (const g of this.upper) {
+      g.position.y = k * 24;
+      g.traverse((o) => { if (o.userData.fadeMat) o.userData.fadeMat.forEach((m) => { m.opacity = 1 - k; m.depthWrite = k < 0.02; }); });
+      g.visible = k < 0.995;
+    }
+    v.composer.render();
+    return v.renderer.domElement.toDataURL('image/jpeg', 0.94);
+  },
+  flightEnd() { if (this.bld) this.bld.root.visible = false; },
+  async room(id) {
+    if (v.ambiance !== 'jour') await v.setAmbiance('jour', { instant: true });
+    v.ctx.visible = true;
+    await v.setMode('visite', { instant: true, room: id });
+    await settle(40);
+    return grab();
+  },
+};
+document.body.dataset.ready = '1';
+</script>
+</body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="Bendi Consult">
+  <meta name="theme-color" content="#1f2226">
+  <title>Résidence Trait d'Union, Oran</title>
+  <meta name="description" content="Résidence Trait d'Union, Haï Seddikia, Oran : découvrez l'immeuble, ses étages, ses plans et ses intérieurs en faisant défiler la page.">
+  <meta property="og:title" content="Résidence Trait d'Union, Oran">
+  <meta property="og:description" content="Douze appartements, deux par étage. Faites défiler pour visiter.">
+  <meta property="og:image" content="img/og.jpg">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="preload" as="image" href="img/photo/jour-dore.webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Archivo-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="./src/fonts.css">
+  <link rel="stylesheet" href="./src/film.css">
+</head>
+<body class="is-loading">
+  <header class="fh">
+    <a class="fh-brand" href="residence.html" aria-label="Résidence Trait d'Union, site complet">
+      <span class="fh-picto" aria-hidden="true"></span>
+      <span class="fh-name">Trait d'Union</span>
+    </a>
+    <a class="fh-wa" id="wa-top" href="residence.html#contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </header>
+
+  <div class="ftop" aria-hidden="false">
+    <div class="fbar"><i id="fbar"></i></div>
+    <a class="fskip" id="fskip" href="#fin">Passer le film</a>
+  </div>
+
+  <main id="film" class="film">
+    <div class="stage" id="stage">
+      <!-- Façade : un seul cadre, une seule « caméra » du début à la fin -->
+      <div class="scene scene-facade" id="sc-facade">
+        <div class="frame" id="frame">
+          <img class="ph ph-jour" src="img/photo/jour-dore.webp" alt="" width="2720" height="1536" decoding="async">
+          <img class="ph ph-soir" src="img/photo/soir-dore.webp" alt="" width="2720" height="1536" decoding="async" loading="lazy">
+          <img class="ph ph-nuit" src="img/photo/nuit-dore.webp" alt="" width="2720" height="1536" decoding="async" loading="lazy">
+          <svg class="floors" id="floors" viewBox="0 0 2720 1536" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <!-- Vol de drone (séquence d'images pilotée par le défilement) -->
+      <canvas class="vol" id="vol" aria-hidden="true"></canvas>
+
+      <!-- Plan de l'étage -->
+      <div class="scene scene-plan" id="sc-plan">
+        <div class="plan-card" id="plan-card"></div>
+      </div>
+
+      <!-- Intérieurs -->
+      <div class="scene scene-int" id="sc-int">
+        <img class="int" src="img/photos/l_l1-sejour-et-salle-a-manger.webp" alt="" loading="lazy" decoding="async">
+        <img class="int" src="img/photos/l_l2-cuisine-ouverte.webp" alt="" loading="lazy" decoding="async">
+        <img class="int" src="img/photos/l_l1-ch-1.webp" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <div class="veil" id="veil"></div>
+
+      <div class="titles" id="titles"></div>
+
+      <div class="floor-tag" id="floor-tag" aria-live="polite">
+        <b id="ft-level"></b>
+        <span id="ft-lots"></span>
+      </div>
+
+      <div class="hint" id="hint" aria-hidden="true">
+        <span>Faites défiler</span>
+        <i></i>
+      </div>
+    </div>
+  </main>
+
+  <section class="fin" id="fin">
+    <p class="fin-kicker">Résidence Trait d'Union · Haï Seddikia, Oran</p>
+    <h2 class="fin-title">Douze adresses.<br>Deux par étage.</h2>
+    <ul class="fin-facts">
+      <li><b>F3 traversant</b><span>≈ 102 m² · étages 1 à 5</span></li>
+      <li><b>F3 sur rue</b><span>≈ 64 m² · étages 1 à 5</span></li>
+      <li><b>Grand F4</b><span>≈ 146 m² · 6e et 7e, balcon</span></li>
+      <li><b>Pied d'immeuble</b><span>Commerces · parking en sous-sol</span></li>
+    </ul>
+    <div class="fin-actions">
+      <a class="btn btn-main" href="residence.html#visite">Explorer la maquette 3D</a>
+      <a class="btn btn-line" href="residence.html#plans">Voir les plans</a>
+    </div>
+    <footer class="fin-sign">
+      <img src="img/bendi/lockup-clair.webp" alt="Bendi Consult" width="434" height="104" loading="lazy">
+      <span>Étude, maquette 3D et film</span>
+    </footer>
+  </section>
+
+  <a class="cta" id="cta" href="residence.html#contact">Prendre rendez-vous</a>
+
+  <script type="module" src="./src/film.js"></script>
+</body>
+</html>

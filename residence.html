@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Bendi Consult">
+  <meta name="theme-color" content="#2c3035">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Résidence Trait d'Union, Haï Seddikia, Oran</title>
+  <meta name="description" content="Résidence Trait d'Union : immeuble R+7 à Haï Seddikia, Oran. Douze appartements : F3 traversants et F3 sur rue du 1er au 5e étage, deux grands F4 aux 6e et 7e, commerces en pied d'immeuble, parking en sous-sol. Maquette 3D interactive.">
+  <meta property="og:title" content="Résidence Trait d'Union, Oran">
+  <meta property="og:description" content="Douze appartements au-dessus de commerces, deux par étage seulement. Découvrez la maquette 3D et les intérieurs.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ApartmentComplex",
+    "name": "Résidence Trait d'Union",
+    "description": "Immeuble R+7 avec sous-sol et mezzanine : cinq F3 traversants et cinq F3 sur rue du 1er au 5e étage, deux F4 aux 6e et 7e, commerces en pied d'immeuble, parking en sous-sol.",
+    "numberOfAccommodationUnits": 12,
+    "image": "img/og.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "11, rue Ouahrani Boumediene, Haï Seddikia",
+      "addressLocality": "Oran",
+      "addressCountry": "DZ"
+    }
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23F1F0EC'/%3E%3Crect x='6' y='6' width='6' height='20' fill='%235B3A2A'/%3E%3Crect x='13' y='6' width='6' height='20' fill='%23DCC593'/%3E%3Crect x='20' y='6' width='6' height='20' fill='%239DA3A8'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="img/photo/jour.webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Archivo-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="./src/fonts.css">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <a class="skip" href="#projet">Aller au contenu</a>
+
+  <header class="site-header" data-header>
+    <a class="wordmark" href="#top" aria-label="Résidence Trait d'Union, retour en haut">
+      <span class="wordmark-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Trait d’Union</span>
+    </a>
+    <a class="signature" href="#bendi" aria-label="Étude et conseil : Bendi Consult">
+      <img src="img/bendi/lockup-or.webp" alt="" width="434" height="104">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#projet">Le projet</a>
+      <a href="#visite">Visite</a>
+      <a href="#plans">Plans</a>
+      <a href="#achat">Achat</a>
+      <a href="#quartier">Quartier</a>
+      <a class="nav-lang" href="?lang=ar" lang="ar" hreflang="ar" data-lang-nav>العربية</a>
+    </nav>
+    <a class="lang-btn" href="?lang=ar" lang="ar" hreflang="ar" data-lang aria-label="العربية"><span class="lb-long">عربي</span><span class="lb-short" aria-hidden="true">ع</span></a>
+    <button class="sel-btn" type="button" data-sel-open aria-label="Ma sélection">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="sel-btn-t">Ma sélection</span><span class="sel-count" data-sel-count hidden>0</span>
+    </button>
+    <a class="btn btn-solid header-cta" href="#contact">Prendre rendez-vous</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+      <span class="sr">Menu</span><span aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ============ Accueil : maquette 3D en direct ============ -->
+    <section class="hero" data-hero aria-label="Maquette 3D de la résidence">
+      <div class="viewer hero-viewer" data-ext-viewer>
+        <img class="viewer-poster" src="img/rendus/a-34.webp" alt="Façade de la Résidence Trait d'Union sur le boulevard" fetchpriority="high">
+        <div class="viewer-labels" data-ext-labels aria-hidden="true"></div>
+        <noscript><p class="viewer-message">Activez JavaScript pour explorer la maquette 3D. Les rendus restent visibles dans la galerie.</p></noscript>
+        <div class="viewer-loading" data-ext-loading role="status">
+          <span>Chargement de la maquette 3D</span>
+          <span class="bar"><i data-ext-bar></i></span>
+        </div>
+      </div>
+
+      <div class="photo-stage" data-photo-stage></div>
+
+      <div class="hero-copy" data-hero-copy>
+        <h1 class="hero-title">
+          Trait d’Union
+        </h1>
+        <p class="hero-lede">Un immeuble de huit niveaux à Haï Seddikia, Oran. Douze appartements, deux par étage seulement, au-dessus de commerces en pied d’immeuble.</p>
+        <div class="hero-actions">
+          <button class="btn btn-solid" type="button" data-explore>Explorer en 3D</button>
+          <a class="btn btn-ghost" href="#visite">Visiter un logement</a>
+        </div>
+      </div>
+      <nav class="plaque" aria-label="Les étages de la résidence" data-plaque>
+        <p class="plaque-title">Choisissez un étage</p>
+        <ol class="plaque-list" data-plaque-list></ol>
+        <p class="plaque-credit"><span class="bendi-picto" aria-hidden="true"></span>Étude et conseil : Bendi Consult</p>
+      </nav>
+      <div class="seg photo-moments" role="group" aria-label="Moment de la journée" data-moments>
+        <button type="button" data-moment="jour" aria-pressed="true">Jour</button>
+        <button type="button" data-moment="soir" aria-pressed="false">Coucher de soleil</button>
+        <button type="button" data-moment="nuit" aria-pressed="false">Nuit</button>
+      </div>
+
+      <!-- ===== Configurateur ===== -->
+      <div class="cfg-top" data-cfg-top hidden>
+        <div class="timebar">
+          <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v3M4.9 7.9l2 2M19.1 7.9l-2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="range" min="6" max="22" step="0.05" value="16.5" data-time aria-label="Heure de la journée">
+          <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <output data-time-out>16 h 30</output>
+        </div>
+        <div class="seg" role="group" aria-label="Météo">
+          <button type="button" data-weather="clair" aria-pressed="true">Dégagé</button>
+          <button type="button" data-weather="nuages" aria-pressed="false">Nuageux</button>
+          <button type="button" data-weather="pluie" aria-pressed="false">Pluie</button>
+        </div>
+        <button class="btn btn-photo" type="button" data-photo="ext" aria-pressed="false">Rendu photoréaliste</button>
+        <button class="icon-btn" type="button" data-fullscreen aria-label="Plein écran (mode borne)" title="Plein écran (mode borne)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <aside class="cfg-panel" data-cfg-panel hidden aria-live="polite"></aside>
+      <div class="lot-card" data-lot-card hidden role="dialog" aria-label="Fiche du lot"></div>
+
+      <dialog class="plan-modal" data-plan-modal aria-label="Plan agrandi">
+        <header class="pm-head">
+          <h2 data-pm-title></h2>
+          <div class="pm-tools">
+            <button class="icon-btn" type="button" data-pm-zoom="-1" aria-label="Dézoomer">−</button>
+            <button class="icon-btn" type="button" data-pm-zoom="1" aria-label="Zoomer">+</button>
+            <button class="icon-btn" type="button" data-pm-close aria-label="Fermer le plan">×</button>
+          </div>
+        </header>
+        <div class="pm-body" data-pm-body></div>
+        <p class="fine pm-note">Surfaces indicatives, plan non contractuel. Faites glisser pour vous déplacer quand le plan est agrandi.</p>
+      </dialog>
+
+      <nav class="cfg-menu" data-cfg-menu hidden aria-label="Configurateur">
+        <button type="button" data-tab="lots" aria-pressed="true">Lots</button>
+        <button type="button" data-tab="comparer" aria-pressed="false">Comparer <span class="badge" data-compare-count hidden></span></button>
+        <button type="button" data-tab="quartier" aria-pressed="false">Quartier</button>
+        <button type="button" data-tab="galerie" aria-pressed="false">Galerie</button>
+        <button type="button" data-tab="atouts" aria-pressed="false">Points forts</button>
+        <button type="button" data-tab="visite" aria-pressed="false">Visite 3D</button>
+        <button type="button" class="menu-exit" data-explore-exit>Quitter</button>
+      </nav>
+      <p class="city-credit" data-city-credit hidden></p>
+      <p class="hero-hint" data-hero-hint>Faites glisser pour tourner autour de l’immeuble</p>
+    </section>
+
+    <!-- ============ Le projet ============ -->
+    <section class="section projet" id="projet">
+      <div class="projet-text">
+        <h2 class="h2">Le projet</h2>
+        <p data-i18n class="lead">Trait d’Union s’élève sur une parcelle de 14,80 m de façade, rue Ouahrani Boumediene. Le rez-de-chaussée et la mezzanine accueillent des commerces. Au-dessus, deux logements seulement par étage, du 1<sup>er</sup> au 5<sup>e</sup>, puis un seul aux 6<sup>e</sup> et 7<sup>e</sup>.</p>
+        <p data-i18n>Du 1<sup>er</sup> au 5<sup>e</sup> étage, chaque palier dessert un F3 traversant d’environ 102 m², ouvert sur la rue et sur l’arrière, et un F3 d’environ 64 m² sur rue. Les 6<sup>e</sup> et 7<sup>e</sup> étages accueillent chacun un F4 d’environ 146 m² avec balcon. L’immeuble est desservi par un ascenseur et un parking en sous-sol, et se termine par une terrasse en toiture.</p>
+        <dl class="facts">
+          <div><dt>Hauteur</dt><dd>30,80 m</dd></div>
+          <div><dt>Niveaux</dt><dd>Sous-sol, RDC, mezzanine, 7 étages</dd></div>
+          <div><dt>Logements</dt><dd>10 F3 et 2 F4</dd></div>
+          <div><dt>Commerces</dt><dd>Rez-de-chaussée et mezzanine</dd></div>
+        </dl>
+        <h3 class="h3">Matériaux de façade</h3>
+        <ul class="materials">
+          <li><span class="swatch" style="background:#ece8e1" aria-hidden="true"></span>Enduit blanc cassé et cadres blancs en saillie, étages 1 à 5</li>
+          <li data-i18n><span class="swatch" style="background:#2c3035" aria-hidden="true"></span>Panneaux et couronnement anthracite, 6<sup>e</sup> et 7<sup>e</sup> étages</li>
+          <li><span class="swatch" style="background:#d6c4a5" aria-hidden="true"></span>Grès cérame aspect travertin, commerces et mezzanine</li>
+          <li><span class="swatch" style="background:#a97b4f" aria-hidden="true"></span>Sous-face en lames bois, menuiseries aluminium anthracite</li>
+        </ul>
+        <h3 class="h3">Intervenants</h3>
+        <dl class="credits">
+          <div><dt>Conception architecturale</dt><dd data-credit-archi></dd></div>
+          <div class="credit-bendi"><dt>Assistance, expertise et conseil</dt><dd><img src="img/bendi/lockup-clair.webp" alt="Bendi Consult" width="434" height="104" loading="lazy"><span>Étude du programme, maquette 3D et visites virtuelles</span></dd></div>
+        </dl>
+      </div>
+      <figure class="coupe">
+        <div class="coupe-svg" data-coupe></div>
+        <figcaption>Coupe sur l’immeuble, rue à gauche. Cliquez sur un niveau pour l’ouvrir dans la maquette.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ Visite des logements ============ -->
+    <section class="section visite" id="visite">
+      <div class="section-head">
+        <h2 class="h2">Visitez les logements</h2>
+        <p data-i18n>Trois logements meublés en style Japandi, aux cotes des plans : photographiés pièce par pièce en 360°, puis en maquette où l’on marche librement, de la rue jusqu’au 7<sup>e</sup>.</p>
+      </div>
+      <h3 class="h3 int-title">Visite photoréaliste à 360°</h3>
+      <p class="pano-lead">Chaque pièce photographiée en 360°, calculée dans Blender. Faites glisser pour regarder autour de vous, touchez les flèches pour passer d’une pièce à l’autre.</p>
+      <div class="viewer int-viewer pano-viewer" data-pano-viewer>
+        <img class="viewer-poster" src="img/interieurs/int-l1_sejour.webp" alt="" loading="lazy">
+        <div class="pano-room" data-pano-title></div>
+        <button class="btn btn-solid int-start" type="button" data-pano-start>Lancer la visite 360°</button>
+        <span class="studio-badge" aria-hidden="true"><img src="img/bendi/lockup-or.webp" alt="" width="434" height="104" loading="lazy"></span>
+      </div>
+      <div class="visite-bar">
+        <div class="seg" role="group" aria-label="Logement (360°)">
+          <button type="button" data-pano-apt="L1" aria-pressed="true">F3 traversant</button>
+          <button type="button" data-pano-apt="L2" aria-pressed="false">F3 sur rue</button>
+          <button type="button" data-i18n data-pano-apt="F4" aria-pressed="false">F4, 6<sup>e</sup>-7<sup>e</sup></button>
+        </div>
+        <div class="seg" role="group" aria-label="Choix de l’ambiance intérieure" data-pano-ambs>
+          <button type="button" data-pano-amb="japandi" aria-pressed="true">Japandi</button>
+          <button type="button" data-pano-amb="contemporain" aria-pressed="false">Contemporain</button>
+          <button type="button" data-pano-amb="mediterraneen" aria-pressed="false">Méditerranéen</button>
+        </div>
+      </div>
+      <p class="amb-note" data-amb-note hidden>Ambiance proposée dans le séjour et la cuisine : choisissez une de ces pièces pour la comparer.</p>
+      <div class="rooms" role="group" aria-label="Pièces (360°)" data-pano-rooms></div>
+
+      <div class="vue-block" data-vue-block hidden>
+      <h3 class="h3 int-title" id="vue-etage">La vue depuis chaque étage</h3>
+      <p class="pano-lead">Placez-vous devant la façade, côté boulevard, à hauteur d’yeux et à l’étage de votre choix. Vue calculée dans la maquette du quartier, rues et bâtiments voisins à leur hauteur réelle.</p>
+      <div class="viewer int-viewer pano-viewer vue-viewer" data-vue-viewer>
+        <img class="viewer-poster" src="img/photo/jour.webp" alt="" loading="lazy">
+        <div class="pano-room" data-vue-title></div>
+        <button data-i18n class="btn btn-solid int-start" type="button" data-vue-start>Voir la vue depuis le 5<sup>e</sup> étage</button>
+        <span class="studio-badge" aria-hidden="true"><img src="img/bendi/lockup-or.webp" alt="" width="434" height="104" loading="lazy"></span>
+      </div>
+      <div class="rooms" role="group" aria-label="Étage" data-vue-floors></div>
+      </div>
+
+      <h3 class="h3 int-title" data-visite-title>Maquette 3D à parcourir</h3>
+      <div class="viewer int-viewer" data-int-viewer>
+        <img class="viewer-poster" src="img/interieurs/int-l1_sejour.webp" alt="" loading="lazy">
+        <div class="viewer-labels" data-int-labels></div>
+        <button class="btn btn-solid int-start" type="button" data-int-start>Démarrer la visite 3D</button>
+        <span class="studio-badge" aria-hidden="true"><img src="img/bendi/lockup-or.webp" alt="" width="434" height="104" loading="lazy"></span>
+        <div class="viewer-loading" data-int-loading role="status">
+          <span>Chargement du logement</span>
+          <span class="bar"><i data-int-bar></i></span>
+        </div>
+      </div>
+      <div class="visite-bar" data-int-controls>
+        <div class="seg" role="group" aria-label="Logement">
+          <button type="button" data-int-apt="L1" aria-pressed="true">F3 traversant</button>
+          <button type="button" data-int-apt="L2" aria-pressed="false">F3 sur rue</button>
+          <button data-i18n type="button" data-int-apt="F4" aria-pressed="false">F4, 6<sup>e</sup>-7<sup>e</sup></button>
+          <button type="button" data-int-apt="IMM" aria-pressed="false">Immeuble entier</button>
+        </div>
+        <div class="seg" role="group" aria-label="Mode de visite">
+          <button type="button" data-int-mode="plan" aria-pressed="true">Vue d’ensemble</button>
+          <button type="button" data-int-mode="visite" aria-pressed="false">Marcher</button>
+        </div>
+        <div class="seg" role="group" aria-label="Moment de la journée">
+          <button type="button" data-int-amb="jour" aria-pressed="true">Jour</button>
+          <button type="button" data-int-amb="soir" aria-pressed="false">Soirée</button>
+        </div>
+        <button class="btn btn-solid" type="button" data-int-tour aria-pressed="false">Visite guidée</button>
+        <button class="btn btn-photo" type="button" data-photo="int" aria-pressed="false">Rendu photoréaliste</button>
+      </div>
+      <p class="fine walk-help">Pour marcher : Z Q S D ou les flèches (Maj pour aller plus vite), glisser pour regarder, double-clic pour aller à un endroit. Sur téléphone : la manette en bas à gauche. L’escalier se monte en marchant dessus.</p>
+      <div class="rooms" role="group" aria-label="Pièces" data-rooms></div>
+    </section>
+
+    <!-- ============ Plans ============ -->
+    <section class="section plans" id="plans">
+      <div class="section-head">
+        <h2 class="h2">Plans et typologies</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Typologies" data-plan-tabs>
+        <button data-i18n role="tab" type="button" id="tab-L1" aria-controls="panel-plan" aria-selected="true" data-plan="L1">F3 traversant, 1<sup>er</sup> au 5<sup>e</sup></button>
+        <button data-i18n role="tab" type="button" id="tab-L2" aria-controls="panel-plan" aria-selected="false" data-plan="L2" tabindex="-1">F3 sur rue, 1<sup>er</sup> au 5<sup>e</sup></button>
+        <button data-i18n role="tab" type="button" id="tab-F4" aria-controls="panel-plan" aria-selected="false" data-plan="F4" tabindex="-1">F4, 6<sup>e</sup> et 7<sup>e</sup></button>
+        <button data-i18n role="tab" type="button" id="tab-MEZ" aria-controls="panel-plan" aria-selected="false" data-plan="MEZ" tabindex="-1">Mezzanine</button>
+        <button data-i18n role="tab" type="button" id="tab-RDC" aria-controls="panel-plan" aria-selected="false" data-plan="RDC" tabindex="-1">Rez-de-chaussée</button>
+        <button data-i18n role="tab" type="button" id="tab-SS" aria-controls="panel-plan" aria-selected="false" data-plan="SS" tabindex="-1">Sous-sol</button>
+      </div>
+      <div class="plan-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-L1">
+        <figure class="plan-fig">
+          <div class="plan-svg" data-plan-svg></div>
+          <figcaption class="cartouche">
+            <img src="img/bendi/lockup-clair.webp" alt="Bendi Consult" width="434" height="104" loading="lazy">
+            <span>Mise en plan d’après les plans de l’architecte. Document indicatif, non contractuel.</span>
+          </figcaption>
+        </figure>
+        <div class="plan-info" data-plan-info></div>
+      </div>
+    </section>
+
+    <!-- ============ Conditions d'achat ============ -->
+    <section class="section achat" id="achat">
+      <div class="section-head">
+        <h2 class="h2">Acheter sur plan</h2>
+        <p>Vous réservez aujourd’hui et payez par étapes, au rythme de l’avancement des travaux. L’appartement vous est remis à la livraison.</p>
+      </div>
+      <p class="demo-note" data-demo-note hidden>Données d’exemple, à remplacer par les conditions du promoteur.</p>
+      <div class="achat-grid">
+        <dl class="achat-facts" data-achat-facts></dl>
+        <div class="echeancier">
+          <h3 class="h3">Échéancier de paiement</h3>
+          <div class="ech-bar" data-ech-bar aria-hidden="true"></div>
+          <ol class="ech-list" data-ech-list></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Avancement du chantier ============ -->
+    <section class="section chantier" id="chantier">
+      <div class="section-head">
+        <h2 class="h2">Avancement du chantier</h2>
+      </div>
+      <p class="demo-note" data-demo-note hidden>Étapes et dates d’exemple, à remplacer par le planning réel.</p>
+      <div class="progress-global"><span data-progress-label></span><span class="pg-bar"><i data-progress-bar></i></span></div>
+      <ol class="timeline" data-timeline></ol>
+    </section>
+
+    <!-- ============ Prestations ============ -->
+    <section class="section prestations" id="prestations">
+      <div class="section-head">
+        <h2 class="h2">Prestations</h2>
+      </div>
+      <div class="presta-grid">
+        <div>
+          <h3 class="h3">Confort</h3>
+          <ul>
+            <li>Chauffage central par radiateurs dans chaque pièce</li>
+            <li>Climatisation individuelle par split mural, unités extérieures sur supports</li>
+            <li>Gaz de ville et eau chaude sanitaire</li>
+            <li>Éclairage encastré par spots, plafonniers dans les pièces de vie</li>
+            <li>Prises TV dans le salon, le séjour et les chambres</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">Sécurité</h3>
+          <ul>
+            <li>Colonne sèche avec sortie à chaque étage</li>
+            <li>Désenfumage de la cage d’escalier et du parking</li>
+            <li>Mise à la terre en cuivre en fond de fouille</li>
+            <li>Compteurs regroupés au rez-de-chaussée</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">Parties communes</h3>
+          <ul>
+            <li>Hall d’entrée sur rue, séparé des commerces</li>
+            <li>Ascenseur desservant tous les niveaux</li>
+            <li>Parking en sous-sol, accès par rampe</li>
+            <li>Terrasse en toiture</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">Commerces</h3>
+          <ul>
+            <li>Deux vitrines sur rue avec rideaux métalliques</li>
+            <li>Mezzanine sur toute la profondeur, revêtement aspect travertin</li>
+            <li>Sanitaires dédiés</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Galerie ============ -->
+    <section class="section galerie" id="galerie">
+      <div class="section-head">
+        <h2 class="h2">Galerie</h2>
+        <p>Rendus de la façade retenue et des intérieurs proposés.</p>
+      </div>
+      <ul class="gallery" data-gallery></ul>
+      <dialog class="lightbox" data-lightbox aria-label="Rendu en grand format">
+        <img alt="" data-lightbox-img>
+        <p class="lightbox-count" data-lightbox-count></p>
+        <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="Rendu précédent">‹</button>
+        <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="Rendu suivant">›</button>
+        <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Fermer">×</button>
+      </dialog>
+    </section>
+
+    <!-- ============ Quartier ============ -->
+    <section class="section quartier" id="quartier">
+      <div class="quartier-text">
+        <h2 class="h2">Le quartier</h2>
+        <p class="lead">La résidence se trouve à Haï Seddikia, quartier résidentiel de l’est d’Oran.</p>
+        <address data-address></address>
+      </div>
+      <div class="map">
+        <iframe title="Carte : emplacement de la résidence à Haï Seddikia, Oran" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-map></iframe>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact-text">
+        <h2 class="h2">Prendre rendez‑vous</h2>
+        <p class="lead">Laissez vos coordonnées : nous vous rappelons pour présenter les plans, les disponibilités et les conditions d’achat.</p>
+        <dl class="contact-dl">
+          <div><dt>Téléphone</dt><dd><a data-phone></a></dd></div>
+          <div><dt>E-mail</dt><dd><a data-email></a></dd></div>
+          <div><dt>Bureau de vente</dt><dd data-hours></dd></div>
+        </dl>
+      </div>
+      <form class="form" data-form novalidate>
+        <div class="field">
+          <label for="f-nom">Nom et prénom</label>
+          <input id="f-nom" name="nom" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-tel">Téléphone</label>
+          <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="f-mail">E-mail <span class="opt">(facultatif)</span></label>
+          <input id="f-mail" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="f-bien">Vous êtes intéressé par</label>
+          <select id="f-bien" name="bien">
+            <option>Un F3 traversant (1er au 5e étage)</option>
+            <option>Un F3 sur rue (1er au 5e étage)</option>
+            <option>Un F4 au 6e ou au 7e étage</option>
+            <option>Un local commercial</option>
+            <option>Je souhaite d’abord des informations</option>
+          </select>
+        </div>
+        <p class="field-wide form-lot" data-form-lot hidden></p>
+        <div class="field field-wide">
+          <label for="f-msg">Message <span class="opt">(facultatif)</span></label>
+          <textarea id="f-msg" name="message" rows="4"></textarea>
+        </div>
+        <p class="form-error" data-form-error role="alert" hidden></p>
+        <p class="form-ok" data-form-ok role="status" hidden></p>
+        <button class="btn btn-solid" type="submit">Envoyer ma demande</button>
+        <p class="fine" data-form-note></p>
+      </form>
+    </section>
+  </main>
+
+  <a class="wa-fab" data-wa-fab href="#contact" aria-label="Nous écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-grid">
+        <p class="footer-name">Résidence Trait d’Union</p>
+        <p data-footer-address></p>
+        <p data-footer-archi></p>
+      </div>
+      <div class="footer-bendi" id="bendi">
+        <img src="img/bendi/logo-or.webp" alt="Bendi Consult : assistance, expertise et conseils stratégiques" width="560" height="624" loading="lazy">
+        <p>Étude du programme, maquette 3D, visites virtuelles et dossier de présentation réalisés par Bendi Consult.</p>
+      </div>
+    </div>
+    <p class="fine">Visuels, rendus, maquette 3D et aménagements intérieurs non contractuels. Modèles et textures 3D : Poly Haven (licence CC0).</p>
+    <p class="fine footer-tools">
+      <a href="?presentation" data-presentation>Mode présentation</a>
+      <button class="link" type="button" data-offline>Préparer le mode hors ligne</button>
+      <span data-offline-status role="status"></span>
+    </p>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
