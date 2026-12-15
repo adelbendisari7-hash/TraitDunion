@@ -26,8 +26,8 @@ if COL.name not in sc.collection.children: sc.collection.children.link(COL)
 stats = {}
 
 # ------------------------------------------------------------------ 1. découpe des immeubles génériques
-ZONES = [(-39.6, -7.5, -2.2, 24.0), (7.5, 31.0, -2.2, 32.0)]          # x0, x1, y0, y1
-SIDEWALK = [(-42.0, 32.0, -4.2, 0.6)]                                  # arbres, palmiers, lampadaires, massifs
+ZONES = [(-49.6, -7.5, -2.2, 24.0), (7.5, 31.0, -2.2, 32.0), (-46.0, -22.0, -42.0, -16.3)]   # x0, x1, y0, y1 ; le 3e : en face, bord gauche des photos
+SIDEWALK = [(-52.0, 32.0, -4.2, 0.6)]                                  # arbres, palmiers, lampadaires, massifs
 def cutter(name, domain, boxes):
     ng = bpy.data.node_groups.new(name, "GeometryNodeTree")
     ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
@@ -148,6 +148,12 @@ M = {
     "pot": plain("VR_pot_noir", "#18181a", .4),
     "gazon": plain("VR_gazon", "#4f7a32", .9),
     "rouille": plain("VR_mat_rouille", "#7c3b2a", .6, .5),
+    "pierre_grise": image_mat("VR_pierre_grise", TX + "arabesque/pierre.png", (2.4, 2.4), rough=.8, bump=.12, tint="#cfc6b6"),
+    "rouge": pbr_set("VR_enduit_rouge", "white_plaster_rough_01", (2.5, 2.5), tint="#b24c3b"),
+    "carrelage_gris": pbr_set("VR_carrelage_gris", "granite_tile", (.9, .9), tint="#77797c"),
+    "verre_bleu": plain("VR_verre_bleu", "#1f3a52", .05, 0.0, 1.0),
+    "jaune": plain("VR_borne_jaune", "#e0b01c", .45),
+    "blanc_lampe": plain("VR_mat_lampe_blanc", "#e9eaea", .35, .3),
 }
 g = bsdf(M["verre_gc"]); g.inputs["Transmission Weight"].default_value = .85; g.inputs["IOR"].default_value = 1.5
 NUIT, SOIR = A.moment == "nuit", A.moment == "soir"
@@ -393,6 +399,98 @@ for k in range(int((SX1 - .3 - SX0) / .25)):
     box("tole_bleue", x, x + .25, -.2 + (.04 if k % 2 else 0), -.12 + (.04 if k % 2 else 0), 0, 2.4)
 box("rouille", SX1 - 2.3, SX1 - .4, -.15, -.05, 2.4, 2.7)
 build_boxes("VR_chantier_")
+# bornes jaunes et bande de gazon devant le chantier (photo)
+box("gazon", SX0 + 2.5, SX1 - .6, -1.5, -.35, 0, .06)
+for k in range(9):
+    x = SX0 + 3.0 + k * 1.4; box("jaune", x - .06, x + .06, -1.62, -1.5, 0, .85)
+build_boxes("VR_chantier2_")
+
+# ================================================================== IMMEUBLE R+5 À FAÇADE BEIGE ET PIGNON ROUGE (x -49,4 .. -39,6)
+RX0, RX1, RD = -49.4, -39.65, 16.0
+RZ = [0.0, 4.0, 7.2, 10.2, 13.2, 16.2, 19.2]          # RDC, bande vitrée, 4 étages ; toit-terrasse à 19,2 m
+box("pierre_grise", RX0, RX1, .3, RD, 0, RZ[-1], front="interieur")
+box("rouge", RX1 - .02, RX1 + .02, .3, RD, RZ[3], RZ[-1] + .6)              # pignon rouge visible au-dessus du chantier
+box("rouge", RX0 + .3, RX1 + .02, RD - .05, RD, RZ[3], RZ[-1] + .6)
+# RDC : deux rideaux métalliques et une porte d'entrée
+for a, b in ((RX0 + .4, RX0 + 3.4), (RX0 + 4.0, RX0 + 6.4)):
+    quad(f"VR_rouge_rideau{a:.1f}", "rideau", (a, .1, .1), (b, .1, .1), (b, .1, 3.1), (a, .1, 3.1), uv=((0, 0), ((b - a) / 1.5, 0), ((b - a) / 1.5, 2), (0, 2)))
+quad("VR_rouge_porte", "vitre", (RX0 + 7.0, .1, .1), (RX1 - .5, .1, .1), (RX1 - .5, .1, 2.9), (RX0 + 7.0, .1, 2.9))
+wall_with_holes("pierre_grise", RX0, RX1, 0, RZ[1], 0, .3, [(RX0 + .4, RX0 + 3.4, .1, 3.1), (RX0 + 4.0, RX0 + 6.4, .1, 3.1), (RX0 + 7.0, RX1 - .5, .1, 2.9)])
+# bande vitrée bleutée sur toute la largeur (1er niveau commercial)
+box("alu_noir", RX0, RX1, -.35, .3, RZ[1], RZ[1] + .35)
+box("verre_bleu", RX0 + .05, RX1 - .05, -.32, -.28, RZ[1] + .35, RZ[2] - .1)
+for k in range(7):
+    x = RX0 + .05 + k * (RX1 - RX0 - .1) / 6; box("alu_noir", x - .03, x + .03, -.34, -.27, RZ[1] + .35, RZ[2] - .1)
+box("interieur", RX0, RX1, .25, .3, RZ[1], RZ[2])
+# étages : fenêtres latérales (encadrements, volets, grilles) et colonne centrale de loggias en carrelage gris
+LC = (RX0 + 3.6, RX0 + 6.1)
+for i in range(2, 6):
+    z0, z1 = RZ[i], RZ[i + 1]
+    holes = [(LC[0], LC[1], z0 + .05, z1 - .2)]
+    for cxw in (RX0 + 1.7, RX1 - 1.8):
+        holes.append((cxw - .6, cxw + .6, z0 + .7, z0 + 2.2))
+        window(cxw - .6, cxw + .6, z0 + .7, z0 + 2.2, .16, shutter=rnd.choice([.3, .5, .8]))
+        box("pierre_cadre", cxw - .78, cxw + .78, -.07, 0, z0 + .55, z0 + .7)
+        box("pierre_cadre", cxw - .78, cxw + .78, -.07, 0, z0 + 2.2, z0 + 2.36)
+        if rnd.random() < .6:
+            quad(f"VR_rouge_grille{i}{cxw:.0f}", "fer", (cxw - .6, .08, z0 + .7), (cxw + .6, .08, z0 + .7), (cxw + .6, .08, z0 + 2.2), (cxw - .6, .08, z0 + 2.2),
+                 uv=((0, 0), (1.2, 0), (1.2, 1.5), (0, 1.5)))
+    wall_with_holes("pierre_grise", RX0, RX1, z0, z1, 0, .3, holes)
+    box("carrelage_gris", LC[0], LC[1], 1.2, 1.25, z0, z1)                  # fond de loggia carrelé
+    box("vitre", LC[0] + .5, LC[1] - .5, 1.15, 1.2, z0 + .1, z0 + 2.3)
+    box("pierre_grise", LC[0] - .05, LC[1] + .05, -.15, 1.2, z0 - .1, z0 + .1)   # dalle
+    quad(f"VR_rouge_loggia_fer{i}", "fer", (LC[0], -.12, z0 + .1), (LC[1], -.12, z0 + .1), (LC[1], -.12, z0 + 1.1), (LC[0], -.12, z0 + 1.1),
+         uv=((0, 0), (2.5, 0), (2.5, 1.0), (0, 1.0)))
+    if i in (3, 5): box("clim", LC[0] + .2, LC[0] + 1.0, .4, .9, z0 + 1.6, z0 + 2.2)
+    for z in (z0 + .9, z0 + 1.9):    # joints horizontaux du parement
+        box("pierre_cadre", RX0, LC[0], -.03, 0, z - .015, z + .015); box("pierre_cadre", LC[1], RX1, -.03, 0, z - .015, z + .015)
+# acrotère et garde-corps en fer forgé de la terrasse
+box("pierre_grise", RX0, RX1, -.1, RD, RZ[-1], RZ[-1] + .5)
+ribbon("VR_rouge_terrasse", "fer", [(RX0, -.12), (RX1, -.12)], RZ[-1] + .5, RZ[-1] + 1.4)
+box("pierre_grise", RX0 + 2.0, RX0 + 5.0, 4.0, 8.0, RZ[-1], RZ[-1] + 2.6)     # édicule d'escalier
+build_boxes("VR_rouge_")
+# trottoir : petit arbre et lampadaire blanc à double crosse
+small = bpy.data.collections.get("v3_small")
+if small:
+    e = bpy.data.objects.new("VR_arbre_rouge", None); e.instance_type = "COLLECTION"; e.instance_collection = small
+    e.location = (-41.6, -2.6, 0); e.scale = (.85, .85, .95); COL.objects.link(e)
+lx, ly = -45.6, -2.9
+box("blanc_lampe", lx - .08, lx + .08, ly - .08, ly + .08, 0, 9.0)
+for sgn in (-1, 1):
+    box("blanc_lampe", lx - .03 + sgn * .0, lx + .03, ly - .03, ly + .03, 8.6, 8.66)
+    box("blanc_lampe", lx + (0 if sgn > 0 else -1.4), lx + (1.4 if sgn > 0 else 0), ly - .03, ly + .03, 8.9 + .2 * 0, 8.96)
+    box("alu_noir", lx + sgn * 1.4 - .3, lx + sgn * 1.4 + .3, ly - .14, ly + .14, 8.82, 8.92)
+build_boxes("VR_rue2_")
+
+# ================================================================== EN FACE (côté caméra) : maison R+2 comme celles de la photo IMG_4695
+M["enduit_creme"] = pbr_set("VR_enduit_creme", "white_plaster_rough_01", (2.0, 2.0), tint="#e7dcc6")
+M["brun"] = plain("VR_brun_volets", "#5a3a26", .55)
+M["enseigne_loc"] = plain("VR_enseigne_location", "#1b1b1d", .4)
+M["rouge_vif"] = plain("VR_rouge_enseigne", "#b3262a", .4)
+FX0, FX1, FY = -48.0, -33.5, -16.6                    # façade tournée vers le boulevard (+Y) ; s'arrête avant l'axe de vue de l'Arabesque
+FZ = [0.0, 3.6, 6.8, 10.0]
+box("enduit_creme", FX0, FX1, FY - 10.0, FY, 0, FZ[-1])
+for i in range(3):
+    z0 = FZ[i]
+    for k in range(5):
+        x = FX0 + 1.6 + k * (FX1 - FX0 - 3.2) / 4
+        if i == 0:
+            box("brun", x - 1.2, x + 1.2, FY, FY + .06, .05, 2.8)            # portes de garage et rideaux
+        else:
+            box("brun", x - .55, x + .55, FY, FY + .08, z0 + .7, z0 + 2.2)   # volets en bois
+            box("enduit_creme", x - .75, x + .75, FY, FY + .2, z0 + .55, z0 + .7)
+    box("enduit_creme", FX0, FX1, FY, FY + .3, FZ[i + 1] - .1, FZ[i + 1] + .15)   # bandeau d'étage
+for a_, b_ in ((FX0 + 2.0, FX0 + 6.5), (FX1 - 6.0, FX1 - 1.5)):           # balcons à balustres
+    box("enduit_creme", a_, b_, FY, FY + 1.0, FZ[1] - .15, FZ[1] + .05)
+    ribbon(f"VR_face_bal{a_:.0f}", "balustres", [(a_, FY + 1.0), (b_, FY + 1.0)], FZ[1] + .05, FZ[1] + .95)
+ribbon("VR_face_acrotere", "balustres", [(FX0, FY + .1), (FX1, FY + .1)], FZ[-1] + .15, FZ[-1] + 1.0)
+xt = (FX0 + FX1) / 2                                                       # petite tour centrale à oculus
+box("enduit_creme", xt - 1.4, xt + 1.4, FY - 3.0, FY + .05, FZ[-1], FZ[-1] + 2.8)
+for k in range(3): box("clim", FX0 + 2 + k * 3.5, FX0 + 3.2 + k * 3.5, FY - 7, FY - 6, FZ[-1], FZ[-1] + 1.3)   # citernes en toiture
+box("brun", xt - .45, xt + .45, FY + .05, FY + .1, FZ[-1] + 1.2, FZ[-1] + 2.1)
+box("enseigne_loc", FX1 - 7.0, FX1 - 3.0, FY + .05, FY + .15, 2.95, 3.5)   # enseigne « location de voitures »
+box("rouge_vif", FX1 - 7.0, FX1 - 6.3, FY + .15, FY + .17, 3.0, 3.45)
+build_boxes("VR_face_")
 
 # ================================================================== IMMEUBLE COLONIAL R+2 (x 7,45 .. 23)
 CX0, CX1, CD = 7.45, 23.0, 12.0
